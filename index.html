@@ -3,6 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AtticSoft | Android와 Windows 앱</title>
+<meta name="description" content="Attic 생각지도, Attic 문서 뷰어, GIF 메이커, BluePaw의 기능과 사용법을 만나보세요.">
 <style>
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 Arial,"Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.045em;word-break:keep-all}a{text-decoration:none;color:inherit}a:hover{opacity:.7}header,footer,main,.hero{width:min(1100px,88%);margin:auto}header,footer,.brand,nav,.hero,.links,.top{display:flex;align-items:center}header,footer,.hero,.links{justify-content:space-between}header{height:82px}.brand{font:bold 26px Arial;letter-spacing:-1.2px;gap:8px}.brand svg,em,.links a:first-child{color:var(--accent)}nav{gap:32px;font-size:14px;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,4vw,58px);letter-spacing:-.075em;line-height:1.23;font-weight:900}em{font-style:normal}.hero{min-height:392px;position:relative}.hero p{font-size:17px;color:var(--sub);margin:18px 0 26px}.art,.stage{width:47%}.btn{background:var(--accent);color:var(--bg);display:inline-flex;align-items:center;gap:22px;font-size:15px;font-weight:bold;padding:13px 22px;border-radius:10px}.btn span,.links span{font:20px Arial}.top{justify-content:space-between;margin:36px 0 17px}h2{font-size:25px;letter-spacing:-.055em}.top small,footer,.links{font-size:13px;color:var(--sub)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}article{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;border:1px solid #e1e6ef;padding:25px;border-radius:20px}article svg,img{border-radius:13px;width:53px;height:53px}h3{font-size:20px;letter-spacing:-.055em}article p,.links{grid-column:1/-1}article p{color:var(--sub);font-size:15px;min-height:48px}.links{border-top:1px solid #8883;padding-top:15px}.links a:first-child{font-weight:bold;font-size:14px}.links span{font-size:16px}footer{margin-top:46px;padding:23px 0;border-top:1px solid #8883;letter-spacing:0}
 .A{--ink:#122447;--accent:#2458ed;--sub:#566682;--bg:white}.A section{background:linear-gradient(115deg,#f1f7ff,#e4efff)}.A article{box-shadow:0 7px 22px #1f4c9910}
@@ -22,7 +23,23 @@ dialog{width:min(90vw,810px);border:none;border-radius:18px;color:var(--ink);pad
 dialog::backdrop{background:#08152fc4}dialog div{display:flex;align-items:center;justify-content:space-between}
 video{width:100%;max-height:65vh;margin:12px auto;background:#111;border-radius:10px}dialog p{font-size:14px}
 @media(max-width:1050px) and (min-width:851px){article{padding:16px;gap:10px}h3{font-size:17px}.links{flex-wrap:wrap;gap:8px}}
-.links{flex-wrap:wrap;gap:6px}.grid article{grid-template-rows:auto 1fr auto}
+.links{flex-wrap:wrap;gap:6px}.grid article{grid-template-rows:auto 1fr auto;min-width:0}
+.grid article p{align-self:start}
+.grid a:focus-visible,nav a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.links a{display:inline-flex;align-items:center;gap:5px;min-height:30px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ .grid article{padding:21px;gap:16px 12px}
+ .grid h3{font-size:clamp(16px,1.44vw,18px);line-height:1.4}
+ .grid h3 small{margin-top:4px}
+ .links{flex-direction:column;align-items:start;gap:3px;padding-top:10px}
+}
+@media(max-width:1230px) and (min-width:1100px){
+ .grid article{padding:17px;gap:15px 9px}
+ .grid article :is(img,svg){width:46px;height:46px}
+}
+@media(max-width:385px){nav{gap:10px}.brand{font-size:19px}.links a{min-height:36px}header{height:62px}}
 </style>
 <body class="A">
 <header>
@@ -41,7 +58,7 @@ video{width:100%;max-height:65vh;margin:12px auto;background:#111;border-radius:
 <div>
 <h1>일상에 편리함을<br>
 <em>더하는 앱</em>을 만듭니다</h1>
-<p>스마트폰으로 문서를 읽고 GIF를 만들어요.<br>PC에서는 고양이와 함께하세요.</p>
+<p>생각 정리, 문서 읽기, GIF 만들기를 스마트폰에서.<br>PC에서는 고양이와 함께하세요.</p>
 <a class="btn" href="#apps">앱 둘러보기 <span>↓</span>
 </a>
 </div>
@@ -62,9 +79,18 @@ video{width:100%;max-height:65vh;margin:12px auto;background:#111;border-radius:
 <small>Android · Windows</small>
 </div>
 <div class="grid">
+<article id="thinkmap">
+<img src="thinkmap/icon.png" width="53" height="53" alt="">
+<h3>Attic 생각지도<small>Android</small></h3>
+<p>생각을 가지로 연결하고, 메모와 사진을 더해 나만의 아이디어북을 만들어 보세요.</p>
+<div class="links">
+<a href="thinkmap/">앱 소개 및 문의 <span aria-hidden="true">↗</span></a>
+<a href="thinkmap/privacy.html" aria-label="Attic 생각지도 개인정보처리방침">개인정보처리방침</a>
+</div>
+</article>
 <article id="attic-viewer">
 <img width="60" height="60" alt="" src="document-reader/attic-viewer.png">
-<h3>Attic 문서 뷰어</h3>
+<h3>Attic 문서 뷰어<small>Android</small></h3>
 <p>PDF부터 한글, 워드, 엑셀, PPT까지 전면광고 없이 읽어보세요.</p>
 <div class="links">
 <a href="https://play.google.com/store/apps/details?id=kr.atticsoft.viewer">Google Play에서 설치 <span>↗</span>
@@ -84,7 +110,7 @@ video{width:100%;max-height:65vh;margin:12px auto;background:#111;border-radius:
 <path fill="none" stroke="white" stroke-width="3" d="M13 24V14H23M37 14H47V24M47 36V46H37M23 46H13V36"/>
 <path fill="white" d="M24 20L40 30L24 40Z"/>
 </svg>
-<h3>광고 없는 GIF 메이커</h3>
+<h3>광고 없는 GIF 메이커<small>Android</small></h3>
 <p>동영상에서 마음에 드는 구간만 골라 GIF로 만들어 보세요.</p>
 <div class="links">
 <a href="gif-maker/">앱 소개 및 문의 <span>↗</span>
