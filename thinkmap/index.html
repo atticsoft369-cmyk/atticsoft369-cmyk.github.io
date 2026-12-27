@@ -41,7 +41,7 @@ footer div{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
 footer a{color:#4835b9;text-decoration:underline}
 footer b{color:#20213e}
 @media(max-width:760px){
- header{min-height:64px}nav{gap:12px;font-size:13px}.brand{font-size:21px}.brand svg{width:25px}
+ header{min-height:64px}nav{gap:12px;font-size:13px}.brand{font-size:21px}
  main{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:20px 0 28px}
  .app{font-size:16px}.app img{width:36px;height:36px;border-radius:9px}
  h1{font-size:clamp(33px,8.7vw,43px);margin-top:16px}.intro{font-size:16px}
@@ -53,11 +53,14 @@ footer b{color:#20213e}
 }
 @media(max-width:395px){.brand{gap:4px;font-size:18px}header,nav{gap:9px}nav{font-size:12px}}
 @media(max-width:345px){header{flex-direction:column;align-items:start;padding:12px 0 0}nav{gap:18px;font-size:13px}}
+.brand img{display:block;width:clamp(106px,31vw,174px);height:auto}
+@media(max-width:430px){header{gap:8px}nav{gap:8px;font-size:12px;white-space:nowrap}}
+@media(max-width:360px){header{flex-direction:column;align-items:start;padding:12px 0 0}nav{font-size:13px;gap:16px}}
 </style>
 </head>
 <body>
 <header>
-<a class="brand" href="../"><svg width="30" height="30" viewBox="0 0 36 36" fill="#2458ed" aria-hidden="true"><path d="M1 29L15 4Q18 -1 21 4L35 29Q37 33 32 33H24L18 21L12 33H5Q-1 33 1 29"/><circle cx="18" cy="30" r="3"/></svg>AtticSoft</a>
+<a class="brand" href="../"><img src="../atticsoft-header.png" width="920" height="200" alt="AtticSoft"></a>
 <nav aria-label="생각지도"><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="#contact">문의</a></nav>
 </header>
 <main>
