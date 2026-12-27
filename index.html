@@ -1,130 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AtticSoft | Android와 Windows 앱</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 Arial,"Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.045em;word-break:keep-all}a{text-decoration:none;color:inherit}a:hover{opacity:.7}header,footer,main,.hero{width:min(1100px,88%);margin:auto}header,footer,.brand,nav,.hero,.links,.top{display:flex;align-items:center}header,footer,.hero,.links{justify-content:space-between}header{height:82px}.brand{font:bold 26px Arial;letter-spacing:-1.2px;gap:8px}.brand svg,em,.links a:first-child{color:var(--accent)}nav{gap:32px;font-size:14px;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,4vw,58px);letter-spacing:-.075em;line-height:1.23;font-weight:900}em{font-style:normal}.hero{min-height:392px;position:relative}.hero p{font-size:17px;color:var(--sub);margin:18px 0 26px}.art,.stage{width:47%}.btn{background:var(--accent);color:var(--bg);display:inline-flex;align-items:center;gap:22px;font-size:15px;font-weight:bold;padding:13px 22px;border-radius:10px}.btn span,.links span{font:20px Arial}.top{justify-content:space-between;margin:36px 0 17px}h2{font-size:25px;letter-spacing:-.055em}.top small,footer,.links{font-size:13px;color:var(--sub)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}article{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;border:1px solid #e1e6ef;padding:25px;border-radius:20px}article svg,img{border-radius:13px;width:53px;height:53px}h3{font-size:20px;letter-spacing:-.055em}article p,.links{grid-column:1/-1}article p{color:var(--sub);font-size:15px;min-height:48px}.links{border-top:1px solid #8883;padding-top:15px}.links a:first-child{font-weight:bold;font-size:14px}.links span{font-size:16px}footer{margin-top:46px;padding:23px 0;border-top:1px solid #8883;letter-spacing:0}
+.A{--ink:#122447;--accent:#2458ed;--sub:#566682;--bg:white}.A section{background:linear-gradient(115deg,#f1f7ff,#e4efff)}.A article{box-shadow:0 7px 22px #1f4c9910}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.hero{flex-direction:column;align-items:start;padding-top:38px}.hero .art,.stage{width:100%;max-width:440px;align-self:center}.hero .art{margin:12px auto}.stage{height:320px;transform-origin:top center}.phone{scale:.8;transform-origin:top;top:28px}.stage i{scale:.7;left:0}.stage i+i{left:75%}.stage i+i+i{left:5%}.hero p{font-size:15px;margin:16px 0 20px}header{height:68px}.brand{font-size:21px;gap:5px}.brand svg{width:26px}nav{font-size:13px;gap:15px}article,article{padding:20px}article p{min-height:0}h3{font-size:18px}.top{margin-top:25px}footer{margin-top:24px}h1{font-size:clamp(30px,9vw,43px)}}
 
-    <title>AtticSoft</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            line-height: 1.6;
-            background: #f7f7f7;
-            color: #222;
-        }
-
-        h1 {
-            margin-bottom: 5px;
-        }
-
-        .subtitle {
-            color: #666;
-            margin-top: 0;
-        }
-
-        .card {
-            background: white;
-            padding: 28px;
-            border-radius: 14px;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
-            margin-top: 30px;
-        }
-
-        .card h2 {
-            margin-top: 0;
-            margin-bottom: 10px;
-        }
-
-        .app-link {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            color: inherit;
-            text-decoration: none;
-            word-break: keep-all;
-        }
-
-        .app-link:hover {
-            text-decoration: underline;
-        }
-
-        .app-link img {
-            border-radius: 14px;
-            flex-shrink: 0;
-        }
-
-        .description {
-            margin-bottom: 20px;
-        }
-
-        .download {
-            display: inline-block;
-            padding: 12px 20px;
-            border-radius: 8px;
-            background: #222;
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .download:hover {
-            opacity: 0.8;
-        }
-
-        footer {
-            margin-top: 50px;
-            padding-top: 20px;
-            border-top: 1px solid #ddd;
-            color: #888;
-            font-size: 14px;
-        }
-    </style>
-</head>
-
-<body>
-
-    <h1>AtticSoft</h1>
-
-    <p class="subtitle">
-        일상에 편리함을 더하는 앱을 만듭니다.
-    </p>
-
-
-    <div class="card" id="attic-viewer">
-        <h2>
-            <a class="app-link" href="https://play.google.com/store/apps/details?id=kr.atticsoft.viewer">
-                <img src="document-reader/attic-viewer.png" width="64" height="64" alt="">
-                전면광고 없는 Attic 문서 뷰어
-            </a>
-        </h2>
-        <p class="description">PDF, 한글, 워드, 엑셀, PowerPoint 문서를 Android에서 한 앱으로 열어보세요.</p>
-        <a class="download" href="https://play.google.com/store/apps/details?id=kr.atticsoft.viewer">Google Play에서 설치</a>
-        <p><a href="document-reader/privacy.html">개인정보처리방침</a></p>
-    </div>
-
-    <div class="card">
-        <h2>광고 없는 GIF 메이커</h2>
-        <p class="description">동영상에서 원하는 구간을 골라 Android 휴대폰에서 GIF로 변환하세요.</p>
-        <a class="download" href="gif-maker/">앱 소개 및 문의</a>
-        <p><a href="gif-maker/privacy.html">광고 없는 GIF 메이커 개인정보처리방침</a></p>
-    </div>
-    <div class="card">
-        <h2>광고 없는 화면 녹화</h2>
-        <p class="description">REC 버튼으로 원하는 순간을 녹화하고, 미리보기 후 갤러리에 저장하세요.</p>
-        <a class="download" href="screen-recorder/">앱 소개 및 문의</a>
-        <p><a href="screen-recorder/privacy.html">광고 없는 화면 녹화 개인정보처리방침</a></p>
-    </div>
-    <footer>
-        © 2026
-    </footer>
-
+.art{position:relative;aspect-ratio:560/385;background:url(room.svg) center/contain no-repeat}
+.cat{position:absolute;width:18%;bottom:11%;left:8%;animation:walk 8s linear infinite;animation-delay:-2s}
+.cat:before{content:"";position:absolute;bottom:18%;left:18%;width:64%;height:9%;border-radius:50%;background:#15255540}
+.cat img{position:relative;display:block;width:100%;height:auto;border-radius:0}
+@keyframes walk{0%{left:8%}49.99%{left:74%;transform:scaleX(1)}50%{left:74%;transform:scaleX(-1)}99.99%{left:8%;transform:scaleX(-1)}}
+.paw{background:#dceaff;padding:1px}h3 small{display:block;color:var(--sub);font-size:12px;letter-spacing:0;font-weight:500}
+button{border:0;cursor:pointer;background:#fff;color:#244caa;font-weight:bold;padding:8px;border-radius:12px}
+.pause{position:absolute;right:0;bottom:1%;width:32px;height:32px;border-radius:50%}
+.still{animation-play-state:paused}.still img{content:url(paw.png)}
+@media(prefers-reduced-motion:reduce){.cat{animation:none;left:41%}.pause{display:none}}
+dialog{width:min(90vw,810px);border:none;border-radius:18px;color:var(--ink);padding:20px}
+dialog::backdrop{background:#08152fc4}dialog div{display:flex;align-items:center;justify-content:space-between}
+video{width:100%;max-height:65vh;margin:12px auto;background:#111;border-radius:10px}dialog p{font-size:14px}
+@media(max-width:1050px) and (min-width:851px){article{padding:16px;gap:10px}h3{font-size:17px}.links{flex-wrap:wrap;gap:8px}}
+.links{flex-wrap:wrap;gap:6px}.grid article{grid-template-rows:auto 1fr auto}
+</style>
+<body class="A">
+<header>
+<a class="brand" href="#">
+<svg width="33" height="33" viewBox="0 0 36 36">
+<path fill="currentColor" d="M1 29L15 4Q18 -1 21 4L35 29Q37 33 32 33H24L18 21L12 33H5Q-1 33 1 29"/>
+<circle cx="18" cy="30" r="3" fill="currentColor"/>
+</svg>AtticSoft</a>
+<nav>
+<a href="#apps">앱 소개</a>
+<a href="https://github.com/atticsoft369-cmyk">GitHub ↗</a>
+</nav>
+</header>
+<section>
+<div class="hero">
+<div>
+<h1>일상에 편리함을<br>
+<em>더하는 앱</em>을 만듭니다</h1>
+<p>스마트폰으로 문서를 읽고 GIF를 만들어요.<br>PC에서는 고양이와 함께하세요.</p>
+<a class="btn" href="#apps">앱 둘러보기 <span>↓</span>
+</a>
+</div>
+<div class="art" role="img" aria-label="햇살이 드는 다락방에서 산책하는 BluePaw 고양이">
+<div class="cat">
+<picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="paw.png">
+<img alt="" src="walk.gif">
+</picture>
+</div>
+<button class="pause" aria-label="고양이 멈추기" hidden>Ⅱ</button>
+</div>
+</div>
+</section>
+<main id="apps">
+<div class="top">
+<h2>앱 소개</h2>
+<small>Android · Windows</small>
+</div>
+<div class="grid">
+<article id="attic-viewer">
+<img width="60" height="60" alt="" src="document-reader/attic-viewer.png">
+<h3>Attic 문서 뷰어</h3>
+<p>PDF부터 한글, 워드, 엑셀, PPT까지 전면광고 없이 읽어보세요.</p>
+<div class="links">
+<a href="https://play.google.com/store/apps/details?id=kr.atticsoft.viewer">Google Play에서 설치 <span>↗</span>
+</a>
+<a href="document-reader/privacy.html">개인정보처리방침</a>
+</div>
+</article>
+<article>
+<svg width="60" height="60" viewBox="0 0 60 60">
+<defs>
+<linearGradient id="g0" x2=".8" y2="1">
+<stop stop-color="#b581ff"/>
+<stop offset="1" stop-color="#6634df"/>
+</linearGradient>
+</defs>
+<rect width="60" height="60" rx="14" fill="url(#g0)"/>
+<path fill="none" stroke="white" stroke-width="3" d="M13 24V14H23M37 14H47V24M47 36V46H37M23 46H13V36"/>
+<path fill="white" d="M24 20L40 30L24 40Z"/>
+</svg>
+<h3>광고 없는 GIF 메이커</h3>
+<p>동영상에서 마음에 드는 구간만 골라 GIF로 만들어 보세요.</p>
+<div class="links">
+<a href="gif-maker/">앱 소개 및 문의 <span>↗</span>
+</a>
+<a href="gif-maker/privacy.html">개인정보처리방침</a>
+</div>
+</article>
+<article id="bluepaw">
+<img src="paw.png" alt="" class="paw">
+<h3>BluePaw <small>Windows</small>
+</h3>
+<p>마우스 커서를 따라다니는 고양이와 Windows 바탕화면에서 놀아보세요.</p>
+<div class="links">
+<a href="https://github.com/atticsoft369-cmyk/atticsoft369-cmyk.github.io/releases/download/bluepaw-v4.2/BluePaw-V4.2.exe">4.2 다운로드 (.exe) ↓</a>
+<a href="BluePaw-V4.3-modes-10s.mp4" id="watch">4.3 영상 보기 ▷</a>
+</div>
+</article>
+</div>
+</main>
+<dialog aria-labelledby="movie">
+<div>
+<b id="movie">BluePaw 4.3 소개 영상</b>
+<form method="dialog">
+<button>닫기 ✕</button>
+</form>
+</div>
+<video controls playsinline preload="none" src="BluePaw-V4.3-modes-10s.mp4">
+</video>
+<p>현재 다운로드 버전은 4.2입니다.</p>
+</dialog>
+<footer>© 2026 AtticSoft<a href="#">맨 위로 ↑</a>
+</footer>
+<script>
+const modal=document.querySelector('dialog'),video=modal.querySelector('video')
+document.querySelector('#watch').onclick=e=>{
+ if(!modal.showModal)return
+ e.preventDefault()
+ modal.showModal()
+ video.play().catch(()=>{})
+}
+modal.onclose=()=>video.pause()
+const pause=document.querySelector('.pause'),cat=document.querySelector('.cat')
+pause.hidden=false
+pause.onclick=()=>{
+ const still=cat.classList.toggle('still')
+ pause.textContent=still?'▶':'Ⅱ'
+ pause.setAttribute('aria-label',still?'고양이 움직이기':'고양이 멈추기')
+}
+</script>
 </body>
 </html>
