@@ -27,6 +27,8 @@ video{width:100%;max-height:65vh;margin:12px auto;background:#111;border-radius:
 .grid article p{align-self:start}
 .grid a:focus-visible,nav a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .links a{display:inline-flex;align-items:center;gap:5px;min-height:30px}
+.links .policies{display:flex;gap:12px;flex-wrap:wrap}
+.links .policies a{font:inherit;color:inherit}
 @media(min-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1100px){
  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -85,7 +87,7 @@ video{width:100%;max-height:65vh;margin:12px auto;background:#111;border-radius:
 <p>생각을 가지로 연결하고, 메모와 사진을 더해 나만의 아이디어북을 만들어 보세요.</p>
 <div class="links">
 <a href="thinkmap/">앱 소개 및 문의 <span aria-hidden="true">↗</span></a>
-<a href="thinkmap/privacy.html" aria-label="Attic 생각지도 개인정보처리방침">개인정보처리방침</a>
+<div class="policies"><a href="thinkmap/privacy.html" aria-label="Attic 생각지도 개인정보처리방침">개인정보처리방침</a><a href="thinkmap/terms.html" aria-label="Attic 생각지도 서비스 이용약관">이용약관</a></div>
 </div>
 </article>
 <article id="attic-viewer">
