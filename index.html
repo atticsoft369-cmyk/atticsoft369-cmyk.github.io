@@ -30,7 +30,7 @@ video{width:100%;max-height:65vh;margin:12px auto;background:#111;border-radius:
 .links a{display:inline-flex;align-items:center;gap:5px;min-height:30px}
 .links .policies{display:flex;gap:12px;flex-wrap:wrap}
 .links .policies a{font:inherit;color:inherit}
-@media(min-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}}
 @media(min-width:1100px){
  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
  .grid article{padding:21px;gap:16px 12px}
@@ -44,14 +44,6 @@ video{width:100%;max-height:65vh;margin:12px auto;background:#111;border-radius:
 }
 @media(max-width:385px){nav{gap:10px}.brand{font-size:19px}.links a{min-height:36px}header{height:62px}}
 .brand img{display:block;width:clamp(121px,38vw,182px);height:auto;border-radius:0}
-.grid #attic-pick{grid-column:1/-1;background:linear-gradient(110deg,#f3f6ff,#f8f7ff);border-color:#dce1fb}
-@media(min-width:850px){
- .grid #attic-pick{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 18px}
- #attic-pick img{grid-row:1/3;width:62px;height:62px}
- #attic-pick h3 small{display:inline-block;margin:0 0 0 10px}
- #attic-pick p{grid-column:2;min-height:0}
- #attic-pick .links{grid-column:3;grid-row:1/3;flex-direction:column;align-items:start;gap:1px;padding:0 12px 0 20px;border-top:0;border-left:1px solid #d7ddfa}
-}
 </style>
 <body class="A">
 <header>
@@ -90,7 +82,7 @@ video{width:100%;max-height:65vh;margin:12px auto;background:#111;border-radius:
 <article id="attic-pick">
 <img src="pick/icon.png" width="53" height="53" alt="">
 <h3>Attic Pick<small>Android</small></h3>
-<p>커뮤니티와 뉴스, 웹진, 숏폼에서 관심 있는 글만 골라 보고 다시 읽을 글은 스크랩하세요.</p>
+<p>커뮤니티, 뉴스, 웹진, 숏폼에서 관심 있는 글만 골라 보고 스크랩하세요.</p>
 <div class="links">
 <a href="pick/">앱 소개 및 문의 <span aria-hidden="true">↗</span></a>
 <div class="policies"><a href="pick/privacy.html" aria-label="Attic Pick 개인정보처리방침">개인정보처리방침</a></div>
